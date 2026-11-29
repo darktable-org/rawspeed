@@ -34,6 +34,7 @@
 #include "adt/Casts.h"
 #include "adt/CroppedArray1DRef.h" // IWYU pragma: keep
 #include "adt/Invariant.h"
+#include <algorithm>
 #include <array>
 #include <concepts>
 #include <cstddef>
