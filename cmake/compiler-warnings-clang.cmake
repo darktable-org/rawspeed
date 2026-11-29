@@ -21,6 +21,7 @@ set (CLANG_DISABLED_WARNING_FLAGS
   "nrvo"
   "sign-conversion" # FIXME: should enable this.
   "unsafe-buffer-usage-in-libc-call" # FIXME: should probably be enabled
+  "lifetime-safety-all"
 )
 
 # Yes, these have to be *re-enabled* after CLANG_DISABLED_WARNING_FLAGS.
