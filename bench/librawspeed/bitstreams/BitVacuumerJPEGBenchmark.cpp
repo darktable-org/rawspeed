@@ -140,7 +140,7 @@ void BM(benchmark::State& state, bool Stuffed) {
   });
 }
 
-void CustomArguments(benchmark::internal::Benchmark* b) {
+void CustomArguments(benchmark::Benchmark* b) {
   b->Unit(benchmark::kMicrosecond);
   b->RangeMultiplier(2);
 

@@ -52,7 +52,7 @@ void BM_MD5(benchmark::State& state) {
   });
 }
 
-void CustomArguments(benchmark::internal::Benchmark* b) {
+void CustomArguments(benchmark::Benchmark* b) {
   b->Unit(benchmark::kMillisecond);
 
   static constexpr int L2dByteSize = 512U * (1U << 10U);

@@ -60,7 +60,7 @@ void BM_std_vector(benchmark::State& state, Worker worker) {
   state.SetItemsProcessed(state.range(0) * state.iterations());
 }
 
-void CustomArguments(benchmark::internal::Benchmark* b) {
+void CustomArguments(benchmark::Benchmark* b) {
   if (benchmarkDryRun()) {
     b->Arg(512U * (1U << 10U)); // 512 KiB
     return;

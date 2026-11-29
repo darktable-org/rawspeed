@@ -82,7 +82,7 @@ inline void BM_UncompressedDecompressor(benchmark::State& state) {
   state.SetBytesProcessed(BPS::value * state.items_processed() / 8);
 }
 
-inline void CustomArgs(benchmark::internal::Benchmark* b) {
+inline void CustomArgs(benchmark::Benchmark* b) {
   b->Unit(benchmark::kMicrosecond);
 
   if (benchmarkDryRun()) {

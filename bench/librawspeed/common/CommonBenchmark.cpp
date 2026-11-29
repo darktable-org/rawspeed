@@ -70,7 +70,7 @@ void BM_CopyPixels2DStrided(benchmark::State& state) {
   BM_CopyPixels(state, /*padddedRows=*/true);
 }
 
-inline void CustomArguments(benchmark::internal::Benchmark* b) {
+inline void CustomArguments(benchmark::Benchmark* b) {
   b->MeasureProcessCPUTime();
   b->UseRealTime();
   b->Unit(benchmark::kMicrosecond);

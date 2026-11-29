@@ -119,7 +119,7 @@ inline void BM_DeflateDecompressor(benchmark::State& state) {
   state.SetBytesProcessed(BPS::value * state.items_processed() / 8);
 }
 
-inline void CustomArgs(benchmark::internal::Benchmark* b) {
+inline void CustomArgs(benchmark::Benchmark* b) {
   if (benchmarkDryRun()) {
     static constexpr int L2dByteSize = 512U * (1U << 10U);
     b->Arg((L2dByteSize / (32 / 8)) / 4);

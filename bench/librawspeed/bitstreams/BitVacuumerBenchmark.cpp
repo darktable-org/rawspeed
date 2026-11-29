@@ -183,7 +183,7 @@ template <typename T, typename C> void BM(benchmark::State& state) {
   });
 }
 
-void CustomArguments(benchmark::internal::Benchmark* b) {
+void CustomArguments(benchmark::Benchmark* b) {
   b->Unit(benchmark::kMicrosecond);
   b->RangeMultiplier(2);
 

@@ -103,7 +103,7 @@ inline void BM_BitStreamer(benchmark::State& state, int fillSize, int Step) {
   state.SetBytesProcessed(state.items_processed() / 8);
 }
 
-inline void CustomArguments(benchmark::internal::Benchmark* b) {
+inline void CustomArguments(benchmark::Benchmark* b) {
   if (benchmarkDryRun()) {
     b->Arg((512U * (1U << 10U)) / 10);
     return;

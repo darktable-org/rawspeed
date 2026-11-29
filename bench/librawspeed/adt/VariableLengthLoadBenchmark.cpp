@@ -116,7 +116,7 @@ void BM_Impl(benchmark::State& state) {
   });
 }
 
-void CustomArguments(benchmark::internal::Benchmark* b) {
+void CustomArguments(benchmark::Benchmark* b) {
   b->Unit(benchmark::kMicrosecond);
 
   static constexpr int L1dByteSize = 32U * (1U << 10U);

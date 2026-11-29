@@ -84,7 +84,7 @@ inline void BM_Cr2sRawInterpolator(benchmark::State& state) {
                            benchmark::Counter::kIs1024)}});
 }
 
-inline void CustomArguments(benchmark::internal::Benchmark* b) {
+inline void CustomArguments(benchmark::Benchmark* b) {
   b->MeasureProcessCPUTime();
   b->UseRealTime();
 
