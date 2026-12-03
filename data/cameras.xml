@@ -18549,6 +18549,9 @@
 	<Camera make="LEICA CAMERA AG" model="LEICA Q3 43" mode="dng">
 		<ID make="Leica" model="Q3 43">LEICA Q3 43</ID>
 	</Camera>
+	<Camera make="LEICA CAMERA AG" model="LEICA Q3 43 MONO" mode="dng">
+		<ID make="Leica" model="Q3 43 Monochrom">LEICA Q3 43 MONO</ID>
+	</Camera>
 	<Camera make="LEICA CAMERA AG" model="LEICA Q3 MONO" mode="dng">
 		<ID make="Leica" model="Q3 Monochrom">LEICA Q3 MONO</ID>
 	</Camera>
