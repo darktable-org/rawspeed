@@ -4360,6 +4360,9 @@
 			</ColorMatrix>
 		</ColorMatrices>
 	</Camera>
+	<Camera make="NIKON CORPORATION" model="NIKON Z70" supported="unknown-no-samples">
+		<ID make="Nikon" model="Z70">Nikon Z 70</ID>
+	</Camera>
 	<Camera make="NIKON CORPORATION" model="NIKON Z fc" mode="14bit-compressed">
 		<ID make="Nikon" model="Z fc">Nikon Z fc</ID>
 		<CFA width="2" height="2">
