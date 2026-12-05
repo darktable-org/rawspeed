@@ -25,6 +25,7 @@
 
 #include "adt/AlignedAllocator.h"
 #include "adt/Array2DRef.h"
+#include "adt/Casts.h"
 #include "adt/Point.h"
 #include "decoders/RawDecoderException.h"
 #include "decompressors/JpegDecompressor.h"
@@ -34,6 +35,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <jpeglib.h>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -142,10 +144,26 @@ void JpegDecompressor::decode(uint32_t offX,
   jpeg_start_decompress(&dinfo);
   if (dinfo.output_components != static_cast<int>(mRaw->getCpp()))
     ThrowRDE("Component count doesn't match");
-  int row_stride = dinfo.output_width * dinfo.output_components;
+  if (dinfo.output_width == 0 || dinfo.output_height == 0 ||
+      dinfo.output_components < 1) {
+    ThrowRDE("Bad JPEG dimensions: (%u, %u), %i components", dinfo.output_width,
+             dinfo.output_height, dinfo.output_components);
+  }
+
+  // The intermediate buffer is indexed using `int`, so both the pitch
+  // and the total byte count have to fit into an `int`.
+  constexpr auto maxLen =
+      static_cast<unsigned>(std::numeric_limits<int>::max());
+  const auto components = static_cast<unsigned>(dinfo.output_components);
+  if (dinfo.output_width > maxLen / components)
+    ThrowRDE("Integer overflow when calculating row pitch");
+  const auto row_stride = implicit_cast<int>(components * dinfo.output_width);
+  if (dinfo.output_height > maxLen / static_cast<unsigned>(row_stride))
+    ThrowRDE("Integer overflow when calculating decompressed buffer size");
 
   std::vector<uint8_t, AlignedAllocator<uint8_t, 16>> complete_buffer;
-  complete_buffer.resize(dinfo.output_height * row_stride);
+  complete_buffer.resize(static_cast<size_t>(dinfo.output_height) *
+                         static_cast<size_t>(row_stride));
 
   const Array2DRef<uint8_t> tmp(&complete_buffer[0],
                                 dinfo.output_components * dinfo.output_width,
