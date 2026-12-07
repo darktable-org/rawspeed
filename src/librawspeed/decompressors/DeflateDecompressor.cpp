@@ -39,6 +39,7 @@
 #include <array>
 #include <climits>
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <utility>
 #include <zconf.h>
@@ -137,14 +138,26 @@ void DeflateDecompressor::decode(std::unique_ptr<unsigned char[]>* uBuffer,
   int bytesps = bps / 8;
   invariant(bytesps >= 2 && bytesps <= 4);
 
-  auto dstLen = implicit_cast<uLongf>(bytesps * maxDim.area());
+  // The tile geometry originates from TileWidth/TileLength, which are not
+  // bounded, so compute the scratch buffer's pitch and length in a type that
+  // can not wrap, and bail out unless both are representable in the types that
+  // are used to allocate it and to address it.
+  const uint64_t tmpPitch = implicit_cast<uint64_t>(bytesps) * maxDim.x;
+  const uint64_t tmpLen = tmpPitch * maxDim.y;
+  if (tmpPitch > std::numeric_limits<int>::max() ||
+      tmpLen > std::numeric_limits<uLongf>::max())
+    ThrowRDE("Tile of %i by %i samples is too large to decompress", maxDim.x,
+             maxDim.y);
+
+  auto dstLen = implicit_cast<uLongf>(tmpLen);
 
   if (!*uBuffer) {
     // NOLINTNEXTLINE(modernize-avoid-c-arrays)
     *uBuffer = std::unique_ptr<unsigned char[]>(new unsigned char[dstLen]);
   }
 
-  Array2DRef<unsigned char> tmp(uBuffer->get(), bytesps * maxDim.x, maxDim.y);
+  Array2DRef<unsigned char> tmp(uBuffer->get(), implicit_cast<int>(tmpPitch),
+                                maxDim.y);
 
   if (int err =
           uncompress(uBuffer->get(), &dstLen, input.begin(), input.getSize());
