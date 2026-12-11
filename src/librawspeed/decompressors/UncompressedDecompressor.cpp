@@ -174,12 +174,13 @@ void UncompressedDecompressor::decodePackedFP(int rows, int row) const {
   Pump bits(input.peekRemainingBuffer().getAsArray1DRef());
 
   int cols = size.x * mRaw->getCpp();
+  int colOffset = offset.x * mRaw->getCpp();
   for (; row < rows; row++) {
     for (int col = 0; col < cols; col++) {
       uint32_t b = bits.getBits(NarrowFpType::StorageWidth);
       uint32_t f =
           extendBinaryFloatingPoint<NarrowFpType, ieee_754_2008::Binary32>(b);
-      out(row, offset.x + col) = std::bit_cast<float>(f);
+      out(row, colOffset + col) = std::bit_cast<float>(f);
     }
     bits.skipBytes(skipBytes);
   }
@@ -191,9 +192,11 @@ void UncompressedDecompressor::decodePackedInt(int rows, int row) const {
   Pump bits(input.peekRemainingBuffer().getAsArray1DRef());
 
   int cols = size.x * mRaw->getCpp();
+  int colOffset = offset.x * mRaw->getCpp();
   for (; row < rows; row++) {
     for (int x = 0; x < cols; x++) {
-      out(row, x) = implicit_cast<uint16_t>(bits.getBits(bitPerPixel));
+      out(row, colOffset + x) =
+          implicit_cast<uint16_t>(bits.getBits(bitPerPixel));
     }
     bits.skipBytes(skipBytes);
   }
