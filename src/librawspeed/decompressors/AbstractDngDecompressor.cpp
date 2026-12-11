@@ -141,6 +141,15 @@ template <> void AbstractDngDecompressor::decompressThread<8>() const noexcept {
   for (const auto& e :
        Array1DRef(slices.data(), implicit_cast<int>(slices.size()))) {
     try {
+      // `tileW`/`tileH` are taken verbatim from TileWidth/TileLength and are
+      // not bounded, yet the tile geometry below is computed in `uint32_t` and
+      // then narrowed to `int`, so bail out unless the samples-per-row product
+      // and the row count are both representable in an `int`.
+      constexpr auto maxTileDim =
+          static_cast<uint32_t>(std::numeric_limits<int>::max());
+      if (e.dsc.tileW > maxTileDim / mRaw->getCpp() || e.dsc.tileH > maxTileDim)
+        ThrowRDE("Integer overflow when calculating tile dimensions");
+
       DeflateDecompressor z(e.bs.peekBuffer(e.bs.getRemainSize()), mRaw,
                             mPredictor, mBps);
       z.decode(&uBuffer, iPoint2D(mRaw->getCpp() * e.dsc.tileW, e.dsc.tileH),
