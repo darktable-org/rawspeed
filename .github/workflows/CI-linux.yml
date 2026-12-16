@@ -48,6 +48,9 @@ env:
   RPUU_DST: ${{ github.workspace }}/raw-camera-samples/raw.pixls.us-unique
   COVERAGE_REPORT_PREFIX: rawspeed-coverage # relative to the workspace!
 
+permissions:
+  security-events: write
+
 jobs:
   linux:
     runs-on: ${{ inputs.runs-on }}
