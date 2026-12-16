@@ -52,7 +52,7 @@ jobs:
   linux:
     runs-on: ${{ inputs.runs-on }}
     env:
-      SONAR_SCANNER_VERSION: 5.0.1.3006
+      SONAR_SCANNER_VERSION: 8.5.0.16571
     name: ${{ inputs.runs-on }} // ${{ inputs.distro }}.${{ inputs.compiler-family }}${{ inputs.compiler-version }}.${{ inputs.flavor }}
     container:
       image: ${{ inputs.distro }}
