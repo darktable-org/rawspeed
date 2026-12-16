@@ -145,7 +145,7 @@ void DeflateDecompressor::decode(std::unique_ptr<unsigned char[]>* uBuffer,
   const uint64_t tmpPitch = implicit_cast<uint64_t>(bytesps) * maxDim.x;
   const uint64_t tmpLen = tmpPitch * maxDim.y;
   if (tmpPitch > std::numeric_limits<int>::max() ||
-      tmpLen > std::numeric_limits<uLongf>::max())
+      std::cmp_greater(tmpLen, std::numeric_limits<uLongf>::max()))
     ThrowRDE("Tile of %i by %i samples is too large to decompress", maxDim.x,
              maxDim.y);
 

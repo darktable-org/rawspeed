@@ -237,6 +237,7 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: 'Ericsson/codechecker'
+          ref: 'v6.29.3'
           path: 'codechecker'
           fetch-depth: '1'
       - name: Install CodeChecker (for clang static analysis)
