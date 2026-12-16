@@ -13,6 +13,8 @@ permissions: {}
 
 jobs:
   clang-format-check:
+    permissions:
+      security-events: write
     uses: ./.github/workflows/CI-linux.yml
     with:
       os: linux

@@ -10,6 +10,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
+permissions: {}
+
 # FIXME: add no-openmp, and maybe -DCMAKE_BUILD_TYPE=Debug jobs
 
 jobs:
@@ -17,6 +19,8 @@ jobs:
     uses: ./.github/workflows/CI-rpuu.yml
   linux-fast:
     needs: [ cache-rpuu ]
+    permissions:
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
@@ -42,6 +46,8 @@ jobs:
       rpuu-cache-key: ${{ needs.cache-rpuu.outputs.rpuu-cache-key }}
   linux-legacy:
     needs: [ linux-fast ]
+    permissions:
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
@@ -71,6 +77,8 @@ jobs:
       flavor: ${{ matrix.flavor }}
   linux-static-analysis:
     needs: [ linux-fast ]
+    permissions:
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
@@ -100,6 +108,8 @@ jobs:
       flavor: ${{ matrix.flavor }}
   linux-coverage:
     needs: [ cache-rpuu, linux-fast ]
+    permissions:
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
@@ -123,6 +133,8 @@ jobs:
   linux-sonarcloud-static-analysis:
     needs: [ linux-fast ]
     if: github.repository == 'darktable-org/rawspeed' && github.event_name != 'pull_request' && github.ref_type == 'branch' && (github.ref_name == 'develop' || github.ref_name == 'stable')
+    permissions:
+      security-events: write
     strategy:
       fail-fast: false
       matrix:
