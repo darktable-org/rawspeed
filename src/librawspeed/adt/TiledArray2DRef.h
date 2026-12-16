@@ -92,8 +92,8 @@ public:
 
 // CTAD deduction guide
 template <typename T>
-explicit TiledArray2DRef(Array2DRef<T> data, int tileWidth,
-                         int tileHeight) -> TiledArray2DRef<T>;
+explicit TiledArray2DRef(Array2DRef<T> data, int tileWidth, int tileHeight)
+    -> TiledArray2DRef<T>;
 
 template <class T>
 __attribute__((always_inline)) inline void

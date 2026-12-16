@@ -36,7 +36,7 @@ public:
 
   template <typename U = T>
     requires(!std::same_as<U, Optional<T>> && !std::same_as<U, Optional<T>&> &&
-             !std::same_as<U, Optional<T> &&> &&
+             !std::same_as<U, Optional<T>&&> &&
              !std::same_as<U, std::optional<T>>)
   // NOLINTNEXTLINE(google-explicit-constructor)
   Optional(U&& value) : impl(std::forward<U>(value)) {}

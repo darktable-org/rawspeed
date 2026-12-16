@@ -110,7 +110,7 @@ template <typename C> void BM_Copy(benchmark::State& state) {
 
   std::vector<uint8_t,
               DefaultInitAllocatorAdaptor<uint8_t, std::allocator<uint8_t>>>
-      inputStorage(implicit_cast<size_t>(numBytes), uint8_t{0});
+  inputStorage(implicit_cast<size_t>(numBytes), uint8_t{0});
   const auto input = Array1DRef(
       inputStorage.data(), rawspeed::implicit_cast<int>(inputStorage.size()));
   benchmark::DoNotOptimize(input.begin());

@@ -209,8 +209,8 @@ template <int version> void Cr2sRawInterpolator::interpolate_420_row(int row) {
 
   using MCUTy = std::array<std::array<YCbCr, X_S_F>, Y_S_F>;
 
-  auto LoadMCU = [input_ = input](int Row, int MCUIdx)
-      __attribute__((always_inline)) {
+  auto LoadMCU = [input_ = input](int Row,
+                                  int MCUIdx) __attribute__((always_inline)) {
     MCUTy MCU;
     for (int MCURow = 0; MCURow < Y_S_F; ++MCURow) {
       for (int MCUCol = 0; MCUCol < X_S_F; ++MCUCol) {
@@ -225,8 +225,8 @@ template <int version> void Cr2sRawInterpolator::interpolate_420_row(int row) {
         input_[Row].getCrop((InputComponentsPerMCU * MCUIdx) + YsPerMCU, 2));
     return MCU;
   };
-  auto StoreMCU = [ this, out ](const MCUTy& MCU, int MCUIdx, int Row)
-      __attribute__((always_inline)) {
+  auto StoreMCU = [this, out](const MCUTy& MCU, int MCUIdx,
+                              int Row) __attribute__((always_inline)) {
     for (int MCURow = 0; MCURow < Y_S_F; ++MCURow) {
       for (int MCUCol = 0; MCUCol < X_S_F; ++MCUCol) {
         YUV_TO_RGB<version>(MCU[MCURow][MCUCol],
@@ -364,8 +364,8 @@ template <int version> void Cr2sRawInterpolator::interpolate_420() {
 
   using MCUTy = std::array<std::array<YCbCr, X_S_F>, Y_S_F>;
 
-  auto LoadMCU = [input_ = input](int Row, int MCUIdx)
-      __attribute__((always_inline)) {
+  auto LoadMCU = [input_ = input](int Row,
+                                  int MCUIdx) __attribute__((always_inline)) {
     MCUTy MCU;
     for (int MCURow = 0; MCURow < Y_S_F; ++MCURow) {
       for (int MCUCol = 0; MCUCol < X_S_F; ++MCUCol) {
@@ -380,8 +380,8 @@ template <int version> void Cr2sRawInterpolator::interpolate_420() {
         input_[Row].getCrop((InputComponentsPerMCU * MCUIdx) + YsPerMCU, 2));
     return MCU;
   };
-  auto StoreMCU = [ this, out ](const MCUTy& MCU, int MCUIdx, int Row)
-      __attribute__((always_inline)) {
+  auto StoreMCU = [this, out](const MCUTy& MCU, int MCUIdx,
+                              int Row) __attribute__((always_inline)) {
     for (int MCURow = 0; MCURow < Y_S_F; ++MCURow) {
       for (int MCUCol = 0; MCUCol < X_S_F; ++MCUCol) {
         YUV_TO_RGB<version>(MCU[MCURow][MCUCol],
