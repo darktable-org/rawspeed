@@ -76,13 +76,13 @@ jobs:
             compiler: { distro: "debian:trixie-slim", family: LLVM, version: 18, CC: clang-18, CXX: clang++-18, CLANG_TIDY: clang-tidy-18 } # FIXME: should be LLVM21-based.
             flavor: ClangTidy
           - os: linux
-            compiler: { distro: "debian:forky-slim", family: LLVM, version: 21, CC: clang-21, CXX: clang++-21 }
+            compiler: { distro: "debian:forky-slim", family: LLVM, version: 23, CC: clang-23, CXX: clang++-23 }
             flavor: ClangStaticAnalysis
           - os: linux
-            compiler: { distro: "debian:forky-slim", family: LLVM, version: 21, CC: clang-21, CXX: clang++-21 }
+            compiler: { distro: "debian:forky-slim", family: LLVM, version: 23, CC: clang-23, CXX: clang++-23 }
             flavor: ClangCTUStaticAnalysis
           - os: linux
-            compiler: { distro: "debian:forky-slim", family: LLVM, version: 21, CC: clang-21, CXX: clang++-21 }
+            compiler: { distro: "debian:forky-slim", family: LLVM, version: 23, CC: clang-23, CXX: clang++-23 }
             flavor: CodeQLAnalysis
     uses: ./.github/workflows/CI-linux.yml
     with:
