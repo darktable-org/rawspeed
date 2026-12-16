@@ -18115,6 +18115,15 @@
 	<Camera make="HASSELBLAD" model="Stellar" supported="unknown-no-samples">
 		<ID make="Hasselblad" model="Stellar">Hasselblad Stellar</ID>
 	</Camera>
+	<Camera make="HASSELBLAD" model="HV" supported="unknown-no-samples">
+		<ID make="Hasselblad" model="HV">Hasselblad HV</ID>
+	</Camera>
+	<Camera make="HASSELBLAD" model="Stellar2" supported="unknown-no-samples">
+		<ID make="Hasselblad" model="Stellar II">Hasselblad Stellar II</ID>
+	</Camera>
+	<Camera make="HASSELBLAD" model="Lusso" supported="unknown-no-samples">
+		<ID make="Hasselblad" model="Lusso">Hasselblad Lusso</ID>
+	</Camera>
 	<Camera make="Hasselblad" model="Hasselblad 500 mech.">
 		<ID make="Hasselblad" model="CFV">Hasselblad 16-Uncoated</ID>
 		<CFA width="2" height="2">
