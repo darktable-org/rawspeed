@@ -4,6 +4,11 @@ on:
   push:
     branches: [ develop, stable ]
   pull_request_target:
+  workflow_run:
+    workflows: ["Weekly CI run trigger"]
+    types:
+      - completed
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}

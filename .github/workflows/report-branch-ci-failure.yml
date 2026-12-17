@@ -1,0 +1,57 @@
+name: Track Workflow Failures
+
+on:
+  workflow_run:
+    workflows:
+      - "CI"
+      - "Ensure that the code is properly clang-formatted"
+    types:
+      - completed
+
+permissions:
+  issues: write
+
+jobs:
+  report-ci-failure:
+    if: |
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.event != 'pull_request_target' &&
+      github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create or Update Failure Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          ISSUE_TITLE="CI Failure on \`$BRANCH\`"
+
+          # Search for an existing OPEN issue with the exact title
+          EXISTING_ISSUE=$(gh issue list \
+            --repo "${{ github.repository }}" \
+            --state open \
+            --search "\"$ISSUE_TITLE\" in:title" \
+            --json number,title \
+            --jq ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -n 1)
+
+          BODY="### Workflow Failure Detected
+          * **Workflow:** \`$WORKFLOW_NAME\`
+          * **Branch:** \`$BRANCH\`
+          * **Commit:** $COMMIT_SHA
+          * **Run Logs:** [View Failed Run]($RUN_URL)"
+
+          if [ -n "$EXISTING_ISSUE" ]; then
+            echo "Found existing open issue #$EXISTING_ISSUE. Adding comment..."
+            gh issue comment "$EXISTING_ISSUE" \
+              --repo "${{ github.repository }}" \
+              --body "$BODY"
+          else
+            echo "No open issue found. Creating a new one..."
+            gh issue create \
+              --repo "${{ github.repository }}" \
+              --title "$ISSUE_TITLE" \
+              --body "$BODY"
+          fi
