@@ -18,30 +18,29 @@
 #    * and the newest one that is available in *both* the
 #      debian stable *and* the latest ubuntu LTS (and on oss-fuzz)
 #
-# As of the time of writing (2024-02-14), the next (summer) darktable release
-# will happen in 2024-06 ish. By that time:
-# * debian 12 (Bookworm) is the newest debian stable,
-#   coming with gcc-12 and LLVM16
-# * Ubuntu 24.04 LTS (Noble Numbat) will have been released,
-#   coming with gcc-14 and LLVM18
-# * macOS 13 (Ventura) be the oldest supported macOS version,
-#   with the newest supported Xcode version being 15.2 (LLVM16-based !)
-# * (as of 2024-04-30) oss-fuzz provides LLVM18~.
+# As of the time of writing (2026-??-??), the next (summer) darktable release
+# will happen in 2027-06 ish. By that time:
+# * debian 13 (Trixie) is the newest debian stable,
+#   coming with gcc-14 and LLVM22
+# * Ubuntu 26.04 LTS (Resolute) is the newest ubuntu LTS,
+#   coming with gcc-16 and LLVM22
+# * macOS 15 be the oldest supported macOS version,
+#   with the newest supported Xcode version being 26.3 (LLVM19-based !)
 #
-# Therefore, we currently require GCC12, macOS 13.5 + Xcode 15.2, and LLVM16.
+# Therefore, we currently require GCC14, macOS 15 + Xcode 26.3, and LLVM19.
 
-if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 12)
-  message(SEND_ERROR "GNU C compiler version ${CMAKE_C_COMPILER_VERSION} is too old and is unsupported. Version 12+ is required.")
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 14)
+  message(SEND_ERROR "GNU C compiler version ${CMAKE_C_COMPILER_VERSION} is too old and is unsupported. Version 14+ is required.")
 endif()
-if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 12)
-  message(SEND_ERROR "GNU C++ compiler version ${CMAKE_CXX_COMPILER_VERSION} is too old and is unsupported. Version 12+ is required.")
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14)
+  message(SEND_ERROR "GNU C++ compiler version ${CMAKE_CXX_COMPILER_VERSION} is too old and is unsupported. Version 14+ is required.")
 endif()
 
-if(CMAKE_C_COMPILER_ID STREQUAL "Clang" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 16)
-  message(SEND_ERROR "LLVM Clang C compiler version ${CMAKE_C_COMPILER_VERSION} is too old and is unsupported. Version 16+ is required.")
+if(CMAKE_C_COMPILER_ID STREQUAL "Clang" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 19)
+  message(SEND_ERROR "LLVM Clang C compiler version ${CMAKE_C_COMPILER_VERSION} is too old and is unsupported. Version 19+ is required.")
 endif()
-if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 16)
-  message(SEND_ERROR "LLVM Clang C++ compiler version ${CMAKE_CXX_COMPILER_VERSION} is too old and is unsupported. Version 16+ is required.")
+if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 19)
+  message(SEND_ERROR "LLVM Clang C++ compiler version ${CMAKE_CXX_COMPILER_VERSION} is too old and is unsupported. Version 19+ is required.")
 endif()
 
 # XCode 26.3 (apple clang 17.0.0.17000604) is based on LLVM19/clang17

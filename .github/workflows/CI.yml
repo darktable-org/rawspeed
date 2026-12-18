@@ -60,14 +60,9 @@ jobs:
         compiler:
           - { distro: "debian:forky-slim",    family: GNU,  version: 15, CC: gcc-15,   CXX: g++-15 }
           - { distro: "debian:trixie-slim",   family: GNU,  version: 14, CC: gcc-14,   CXX: g++-14 }
-          - { distro: "debian:trixie-slim",   family: GNU,  version: 13, CC: gcc-13,   CXX: g++-13 }
-          - { distro: "debian:trixie-slim", family: GNU,  version: 12, CC: gcc-12,   CXX: g++-12 }
           - { distro: "debian:trixie-slim",   family: LLVM, version: 22, CC: clang-22, CXX: clang++-22 }
           - { distro: "debian:forky-slim",    family: LLVM, version: 21, CC: clang-21, CXX: clang++-21 }
           - { distro: "debian:trixie-slim",   family: LLVM, version: 19, CC: clang-19, CXX: clang++-19 }
-          - { distro: "debian:trixie-slim",   family: LLVM, version: 18, CC: clang-18, CXX: clang++-18 }
-          - { distro: "debian:trixie-slim",   family: LLVM, version: 17, CC: clang-17, CXX: clang++-17 }
-          - { distro: "debian:bookworm-slim", family: LLVM, version: 16, CC: clang-16, CXX: clang++-16 }
         flavor: [ ReleaseWithAsserts, Release ]
     uses: ./.github/workflows/CI-linux.yml
     with:
