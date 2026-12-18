@@ -138,6 +138,12 @@ void DeflateDecompressor::decode(std::unique_ptr<unsigned char[]>* uBuffer,
   int bytesps = bps / 8;
   invariant(bytesps >= 2 && bytesps <= 4);
 
+  // The scratch buffer that the tile is uncompressed into is sized from
+  // `maxDim`, while `dim` is what is then read back out of it, so the former
+  // has to cover the latter.
+  if (!maxDim.hasPositiveArea() || maxDim.x < dim.x || maxDim.y < dim.y)
+    ThrowRDE("Requested tile is larger than tile's maximal dimensions");
+
   // The tile geometry originates from TileWidth/TileLength, which are not
   // bounded, so compute the scratch buffer's pitch and length in a type that
   // can not wrap, and bail out unless both are representable in the types that
