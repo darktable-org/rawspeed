@@ -37,6 +37,7 @@
 #include "io/Buffer.h"
 #include "io/Endianness.h"
 #include <array>
+#include <cinttypes>
 #include <climits>
 #include <cstdint>
 #include <limits>
@@ -163,6 +164,20 @@ void DeflateDecompressor::decode(std::unique_ptr<unsigned char[]>* uBuffer,
           uncompress(uBuffer->get(), &dstLen, input.begin(), input.getSize());
       err != Z_OK) {
     ThrowRDE("failed to uncompress tile: %d (%s)", err, zError(err));
+  }
+
+  // `uncompress()` also reports success for a stream that inflates to less
+  // than the buffer it was given, and leaves the rest of that buffer as it
+  // was. Every row below is consumed over the full pitch, so a tile that
+  // stops short would be completed with whatever the scratch buffer still
+  // holds: the bytes of the previously decoded tile, or, for the first tile,
+  // the contents of the fresh allocation.
+  // (NB: last row is only consumed up to `dim.x * (bytesps-1)` or so...)
+  if (const uint64_t neededLen = tmpPitch * implicit_cast<uint64_t>(dim.y);
+      dstLen < neededLen) {
+    ThrowRDE("Tile inflated to %" PRIu64 " bytes, but %" PRIu64
+             " bytes are required",
+             implicit_cast<uint64_t>(dstLen), neededLen);
   }
 
   const auto out = CroppedArray2DRef(
