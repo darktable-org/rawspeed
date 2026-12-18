@@ -414,6 +414,11 @@ VC5Decompressor::VC5Decompressor(ByteStream bs, const RawImage& img)
       for (auto* dimension : {&waveletWidth, &waveletHeight})
         *dimension =
             implicit_cast<uint16_t>(roundUpDivisionSafe(*dimension, 2));
+      // The 3-tap wavelet convolution requires at least 3 samples in each
+      // direction at every wavelet level.
+      if (waveletWidth < 3 || waveletHeight < 3)
+        ThrowRDE("Wavelet dimensions are too small: %i x %i", waveletWidth,
+                 waveletHeight);
       wavelet.width = waveletWidth;
       wavelet.height = waveletHeight;
 
