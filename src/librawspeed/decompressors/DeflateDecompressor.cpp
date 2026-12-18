@@ -172,6 +172,7 @@ void DeflateDecompressor::decode(std::unique_ptr<unsigned char[]>* uBuffer,
   // stops short would be completed with whatever the scratch buffer still
   // holds: the bytes of the previously decoded tile, or, for the first tile,
   // the contents of the fresh allocation.
+  // (NB: last row is only consumed up to `dim.x * (bytesps-1)` or so...)
   if (const uint64_t neededLen = tmpPitch * implicit_cast<uint64_t>(dim.y);
       dstLen < neededLen) {
     ThrowRDE("Tile inflated to %" PRIu64 " bytes, but %" PRIu64
