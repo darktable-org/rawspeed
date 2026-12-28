@@ -45,6 +45,7 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
+#include <cmath>
 #include <cstdint>
 #include <limits>
 #include <map>
@@ -836,7 +837,8 @@ bool DngDecoder::decodeBlackLevels(const TiffIFD* raw) const {
     // We so not have enough to fill all individually, read a single and copy it
     float value = black_entry->getFloat();
 
-    if (static_cast<double>(value) < std::numeric_limits<BlackType>::min() ||
+    if (!std::isfinite(value) ||
+        static_cast<double>(value) < std::numeric_limits<BlackType>::min() ||
         static_cast<double>(value) > std::numeric_limits<BlackType>::max())
       ThrowRDE("Error decoding black level");
 
@@ -855,7 +857,8 @@ bool DngDecoder::decodeBlackLevels(const TiffIFD* raw) const {
       for (int x = 0; x < 2; x++) {
         float value = black_entry->getFloat((y * blackdim.x) + x);
 
-        if (static_cast<double>(value) <
+        if (!std::isfinite(value) ||
+            static_cast<double>(value) <
                 std::numeric_limits<BlackType>::min() ||
             static_cast<double>(value) > std::numeric_limits<BlackType>::max())
           ThrowRDE("Error decoding black level");
@@ -879,7 +882,8 @@ bool DngDecoder::decodeBlackLevels(const TiffIFD* raw) const {
     for (int i = 0; i < 4; i++) {
       const float value =
           black_sum[i >> 1] / static_cast<float>(mRaw->dim.y) * 2.0F;
-      if (static_cast<double>(value) < std::numeric_limits<BlackType>::min() ||
+      if (!std::isfinite(value) ||
+          static_cast<double>(value) < std::numeric_limits<BlackType>::min() ||
           static_cast<double>(value) > std::numeric_limits<BlackType>::max())
         ThrowRDE("Error decoding black level");
 
@@ -903,7 +907,8 @@ bool DngDecoder::decodeBlackLevels(const TiffIFD* raw) const {
     for (int i = 0; i < 4; i++) {
       const float value =
           black_sum[i & 1] / static_cast<float>(mRaw->dim.x) * 2.0F;
-      if (static_cast<double>(value) < std::numeric_limits<BlackType>::min() ||
+      if (!std::isfinite(value) ||
+          static_cast<double>(value) < std::numeric_limits<BlackType>::min() ||
           static_cast<double>(value) > std::numeric_limits<BlackType>::max())
         ThrowRDE("Error decoding black level");
 
