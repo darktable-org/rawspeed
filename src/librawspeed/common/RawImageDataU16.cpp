@@ -382,11 +382,14 @@ void RawImageDataU16::scaleValues_plain(int start_y, int end_y) {
         rand = 0;
       }
       uint16_t& pixel = img(y, x);
-      pixel = clampBits(((pixel - sub[(2 * (y & 1)) + (x & 1)]) *
-                             mul[(2 * (y & 1)) + (x & 1)] +
-                         8192 + rand) >>
-                            14,
-                        16);
+      // NOTE: the sample may be above the white level, and the black level
+      // comes from the file, so the product does not fit into an `int`.
+      pixel = clampBits(
+          ((static_cast<int64_t>(pixel) - sub[(2 * (y & 1)) + (x & 1)]) *
+               mul[(2 * (y & 1)) + (x & 1)] +
+           8192 + rand) >>
+              14,
+          16);
     }
   }
 }
