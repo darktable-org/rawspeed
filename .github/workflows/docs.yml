@@ -5,12 +5,7 @@ on:
     - cron: "0 0 * * SUN"
   workflow_dispatch:
 
-
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 # Allow one concurrent deployment
 concurrency:
@@ -24,6 +19,8 @@ defaults:
 
 jobs:
   build-docs:
+    permissions:
+      security-events: write
     strategy:
       matrix:
         os: [ linux ]
@@ -42,6 +39,9 @@ jobs:
   publish-pages:
     needs: build-docs
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

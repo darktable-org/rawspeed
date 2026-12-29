@@ -5,6 +5,7 @@ on:
     workflows:
       - "CI"
       - "Ensure that the code is properly clang-formatted"
+      - "Docs building"
     types:
       - completed
 
