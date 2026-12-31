@@ -9116,6 +9116,9 @@
 		<ID make="Panasonic" model="DC-FZ10002">Panasonic DC-FZ1000M2</ID>
 		<Crop x="0" y="0" width="0" height="0"/>
 		<Sensor black="143" white="4095"/>
+		<Aliases>
+			<Alias>DC-FZ1000M2</Alias>
+		</Aliases>
 		<ColorMatrices>
 			<ColorMatrix planes="3">
 				<ColorMatrixRow plane="0">9803 -4185 -992</ColorMatrixRow>
@@ -9128,6 +9131,9 @@
 		<ID make="Panasonic" model="DC-FZ10002">Panasonic DC-FZ1000M2</ID>
 		<Crop x="0" y="0" width="0" height="0"/>
 		<Sensor black="143" white="4095"/>
+		<Aliases>
+			<Alias>DC-FZ1000M2</Alias>
+		</Aliases>
 		<ColorMatrices>
 			<ColorMatrix planes="3">
 				<ColorMatrixRow plane="0">9803 -4185 -992</ColorMatrixRow>
