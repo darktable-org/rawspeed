@@ -89,6 +89,12 @@ void RawImageData::createData() {
   assert(isAligned(pitch, alignment));
 #endif
 
+  // The adt view layer indexes rows with 32-bit int offsets
+  // (Array2DRef::operator[] computes row * pitch), so the total
+  // allocation must not exceed what those offsets can address.
+  if (pitch > std::numeric_limits<int>::max() / dim.y)
+    ThrowRDE("Dimensions too large for allocation.");
+
   padding = pitch - dim.x * bpp;
 
 #if defined(DEBUG) || __has_feature(address_sanitizer) ||                      \
