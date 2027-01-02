@@ -4360,8 +4360,23 @@
 			</ColorMatrix>
 		</ColorMatrices>
 	</Camera>
-	<Camera make="NIKON CORPORATION" model="NIKON Z70" supported="unknown-no-samples">
+	<Camera make="NIKON CORPORATION" model="NIKON Z70" mode="14bit-compressed">
 		<ID make="Nikon" model="Z70">Nikon Z 70</ID>
+		<CFA width="2" height="2">
+			<Color x="0" y="0">RED</Color>
+			<Color x="1" y="0">GREEN</Color>
+			<Color x="0" y="1">GREEN</Color>
+			<Color x="1" y="1">BLUE</Color>
+		</CFA>
+		<Crop x="0" y="0" width="0" height="0"/>
+		<Sensor black="1008" white="15892"/>
+		<ColorMatrices>
+			<ColorMatrix planes="3">
+				<ColorMatrixRow plane="0">9199 -3967 -1069</ColorMatrixRow>
+				<ColorMatrixRow plane="1">-4959 13570 1468</ColorMatrixRow>
+				<ColorMatrixRow plane="2">-125 847 6524</ColorMatrixRow>
+			</ColorMatrix>
+		</ColorMatrices>
 	</Camera>
 	<Camera make="NIKON CORPORATION" model="NIKON Z fc" mode="14bit-compressed">
 		<ID make="Nikon" model="Z fc">Nikon Z fc</ID>
